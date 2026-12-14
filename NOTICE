@@ -11,3 +11,6 @@ This derivative supports only Polaris GPUs and reads their temperature and power
 from Apple's accelerator PerformanceStatistics instead of GPU registers.
 Upstream copyright and license notices are preserved. See README.md and
 Documentation/UPSTREAM.md for provenance and attribution.
+
+This derivative was developed with Claude (Anthropic) through Claude Code,
+under the direction and review of its maintainer.

@@ -4,6 +4,10 @@ VirtualSMC plug-in that exports AMD Polaris GPU temperature and power as SMC key
 
 Supported GPUs: Polaris 10/11/12 (RX 460/470/480, RX 550/560, RX 570/580/590, and their Pro/WX variants), on Intel (`x86_64`) Hackintoshes running a macOS version with Apple's native Polaris driver (AMDRadeonX4000).
 
+## Built with Claude
+
+This project was made with [Claude](https://www.anthropic.com/claude) (Anthropic), used through Claude Code. Claude analyzed the kernel panic and sleep/wake failure reports, researched the cause, chose the approach of reading Apple's `PerformanceStatistics` instead of GPU registers, wrote the code, the scripts and this documentation. I directed the work, reviewed every change, and test it on my own Polaris hardware.
+
 ## Why this exists
 
 Upstream [SMCRadeonSensors](https://github.com/ChefKissInc/SMCRadeonSensors) reads Polaris temperature through the SMC indirect register pair `SMC_IND_INDEX_11/DATA_11` and power through the SMU mailbox. Apple's AMDRadeonX4000 driver uses the same registers, and the two drivers share no lock. A sensor read that lands while Apple is talking to the SMU, for example while it reloads the SMU state on wake, can corrupt that traffic. The GPU then never comes back from sleep, hanging in `AMDPM4HWChannel::infiniteWaitOnPowerUp`.
@@ -60,7 +64,7 @@ The product is `SMCRadeonSensors.kext`, bundle identifier `org.ChefKiss.SMCRadeo
 - **[Acidanthera](https://github.com/acidanthera)**: Lilu, VirtualSMC and MacKernelSDK.
 - **[Aluveitie](https://github.com/aluveitie/RadeonSensor)** and **[FakeSMC3 contributors](https://github.com/CloverHackyColor/FakeSMC3_with_plugins)**: earlier Radeon sensor work acknowledged by upstream.
 - **Linux AMDGPU contributors**: register and SMU behavior references.
-- **Claude by [Anthropic](https://github.com/anthropics)**: analysis and implementation assistance under human direction and review.
+- **Claude by [Anthropic](https://github.com/anthropics)**: research, implementation and documentation of this project, under human direction and review (see [Built with Claude](#built-with-claude)).
 
 See [NOTICE](NOTICE) and [Upstream and provenance](Documentation/UPSTREAM.md).
 
