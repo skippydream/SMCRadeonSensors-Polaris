@@ -1141,8 +1141,42 @@ bool SMCRSCard::initialise(IOPCIDevice* device)
     return true;
 }
 
+// Polaris: Apple's AMDRadeonX4000 drives the same SMC_IND_INDEX_11/DATA_11 pair and SMU mailbox
+// without a lock we can share, so any MMIO from here can corrupt its SMU traffic (seen as a wake
+// hang in AMDPM4HWChannel::infiniteWaitOnPowerUp). Its accelerator already publishes these values
+// in PerformanceStatistics, so read them from the registry and never touch the BAR.
+// shortcut: walks the registry on every key read; cache the accelerator if this shows up in profiles.
+bool SMCRSCard::copyAppleStatistic(const char* key, UInt32* value)
+{
+    auto* iter = IORegistryIterator::iterateOver(this->dev, gIOServicePlane, kIORegistryIterateRecursively);
+    if (iter == nullptr) { return false; }
+
+    bool found = false;
+    while (auto* entry = iter->getNextObject()) {
+        if (entry->metaCast("IOAccelerator") == nullptr) { continue; }
+        auto* obj   = entry->copyProperty("PerformanceStatistics");
+        auto* stats = OSDynamicCast(OSDictionary, obj);
+        auto* num   = stats != nullptr ? OSDynamicCast(OSNumber, stats->getObject(key)) : nullptr;
+        if (num != nullptr) {
+            *value = num->unsigned32BitValue();
+            found  = true;
+        }
+        OSSafeReleaseNULL(obj);
+        break;
+    }
+    iter->release();
+    return found;
+}
+
 IOReturn SMCRSCard::getTemperature(UInt16* data)
 {
+    if (this->attributes.getFamily() == SMCRSChipFamily::VolcanicIslands) {
+        UInt32 value = 0;
+        if (!this->copyAppleStatistic("Temperature(C)", &value)) { return kIOReturnNotReady; }
+        *data = static_cast<UInt16>(value);
+        return kIOReturnSuccess;
+    }
+
     auto ret = this->ensureRMMIOMapped();
     if (ret != kIOReturnSuccess) { return ret; }
 
@@ -1163,6 +1197,13 @@ bool SMCRSCard::supportsPower() { return this->attributes.supportsPower(); }
 
 IOReturn SMCRSCard::getPower(float* data)
 {
+    if (this->attributes.getFamily() == SMCRSChipFamily::VolcanicIslands) {
+        UInt32 value = 0;
+        if (!this->copyAppleStatistic("Total Power(W)", &value)) { return kIOReturnNotReady; }
+        *data = static_cast<float>(value);
+        return kIOReturnSuccess;
+    }
+
     auto ret = this->ensureRMMIOMapped();
     if (ret != kIOReturnSuccess) { return ret; }
 

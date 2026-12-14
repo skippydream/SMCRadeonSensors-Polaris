@@ -225,6 +225,7 @@ class SMCRSCard : public OSObject
     void vega20InvalidateClockStateLocked();
     void vega20InvalidateFanStateLocked();
 
+    bool     copyAppleStatistic(const char* key, UInt32* value);
     IOReturn smu7GetTemp(UInt16* data);
     IOReturn thm9GetTemp(UInt16* data);
     IOReturn thm11GetTemp(UInt16* data);
