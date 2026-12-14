@@ -5,8 +5,8 @@ set -euo pipefail
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 repo_root="$(cd "$script_dir/.." && pwd)"
 output_dir="${1:-$repo_root/build/Release}"
-object_root="${TMPDIR:-/tmp}/SMCRadeonSensors-RadeonVII-Objects"
-symbol_root="${TMPDIR:-/tmp}/SMCRadeonSensors-RadeonVII-Symbols"
+object_root="${TMPDIR:-/tmp}/SMCRadeonSensors-Polaris-Objects"
+symbol_root="${TMPDIR:-/tmp}/SMCRadeonSensors-Polaris-Symbols"
 xcodebuild_bin="${XCODEBUILD_BIN:-/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild}"
 
 cd "$repo_root"
@@ -37,8 +37,8 @@ short_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' 
 build_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")"
 
 [[ "$identifier" == 'org.ChefKiss.SMCRadeonSensors' ]]
-[[ "$short_version" == '2.5.2' ]]
-[[ "$build_version" == '2.5.2' ]]
+[[ "$short_version" == '2.5.3b1' ]]
+[[ "$build_version" == '2.5.3b1' ]]
 
 printf '\nUnsigned x86_64 Release build succeeded: %s\n' "$kext"
-printf 'This build result is not a substitute for manual Radeon VII hardware validation.\n'
+printf 'This build result is not a substitute for manual Polaris hardware validation.\n'

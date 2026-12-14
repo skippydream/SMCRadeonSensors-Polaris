@@ -1,13 +1,13 @@
-SMCRadeonSensors-RadeonVII is an independently modified derivative of
-ChefKissInc/SMCRadeonSensors.
+SMCRadeonSensors-Polaris is a modified derivative of ChefKissInc/SMCRadeonSensors.
 
 Upstream source: https://github.com/ChefKissInc/SMCRadeonSensors
 Exact baseline: 4bd3195f70d1510d6cdc26f7cead8ed860ba9b99
 
-The derivative adds opt-in Radeon VII/Vega20 frequency, fan-RPM, SMU traffic
-observation, and active power telemetry; Lilu bootstrap integration; runtime
-diagnostics; and publication documentation/validation. Upstream copyright and
-license notices are preserved. See README.md and Documentation/UPSTREAM.md for
-detailed provenance and contributor attribution.
+It was split from kgp-macPro/SMCRadeonSensors-RadeonVII
+(https://github.com/kgp-macPro/SMCRadeonSensors-RadeonVII), whose Git history
+is preserved. The Radeon VII/Vega20 telemetry of that project has been removed.
 
-Licensed under the Thou Shalt Not Profit License version 1.5. See LICENSE.
+This derivative supports only Polaris GPUs and reads their temperature and power
+from Apple's accelerator PerformanceStatistics instead of GPU registers.
+Upstream copyright and license notices are preserved. See README.md and
+Documentation/UPSTREAM.md for provenance and attribution.

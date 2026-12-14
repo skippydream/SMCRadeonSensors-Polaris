@@ -1,5 +1,18 @@
 # Change log
 
+## 2.5.3b1 (unreleased, SMCRadeonSensors-Polaris)
+
+### Polaris-only split
+
+- Split from SMCRadeonSensors-RadeonVII as SMCRadeonSensors-Polaris. The kext stays `SMCRadeonSensors.kext` with the same bundle identifier.
+- Polaris temperature and power now come from Apple's accelerator `PerformanceStatistics` (`Temperature(C)`, `Total Power(W)`) instead of `SMC_IND_INDEX_11`/SMU mailbox MMIO, which Apple's AMDRadeonX4000 uses concurrently. This targets the wake hang in `AMDPM4HWChannel::infiniteWaitOnPowerUp`.
+- Removed all Radeon VII/Vega20 telemetry (clocks, fan, SMU observer, active power, sleep/wake lifecycle, Lilu HWLibs routing) and support for non-Polaris GPUs.
+- Not yet hardware-validated on Polaris.
+
+## Earlier versions (SMCRadeonSensors-RadeonVII)
+
+The entries below describe the Radeon VII derivative this project was split from.
+
 ## 2.5.2 (05/12/2026)
 
 ### Golden Gate and shared identity fix

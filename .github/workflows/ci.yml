@@ -1,4 +1,4 @@
-name: SMCRadeonSensors-RadeonVII CI
+name: SMCRadeonSensors-Polaris CI
 
 on:
   push:
@@ -45,12 +45,12 @@ jobs:
           submodules: recursive
 
       - name: Build and verify SMCRadeonSensors.kext
-        run: ./Scripts/build-release.sh "$RUNNER_TEMP/SMCRadeonSensors-RadeonVII-Release"
+        run: ./Scripts/build-release.sh "$RUNNER_TEMP/SMCRadeonSensors-Polaris-Release"
 
       - name: Record scope of CI result
         run: |
           echo "The unsigned x86_64 buildability probe succeeded."
-          echo "Green CI does not constitute Radeon VII hardware validation and does not publish a release."
+          echo "Green CI does not constitute Polaris hardware validation and does not publish a release."
 
       - name: Confirm build probe did not modify the checkout
         run: test -z "$(git status --porcelain)"
