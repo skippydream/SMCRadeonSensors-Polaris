@@ -1,6 +1,6 @@
 # Change log
 
-## 2.5.3b1 (unreleased, SMCRadeonSensors-Polaris)
+## 2.5.3b1 (15/12/2026, SMCRadeonSensors-Polaris)
 
 ### Polaris-only split
 
@@ -10,7 +10,7 @@
 - Values are refreshed once per second by a timer and cached; key reads only return the cache. VirtualSMC serves key reads from its MMIO trap handler, where walking the registry is not allowed (keys read 127 °C / 0 W before).
 - Apple's in-kernel `PerformanceStatistics` is not an `OSDictionary`; it is serialized and parsed back, as `ioreg` sees it.
 - Added `RefreshCount`, `GPU0 Status`, `GPU0 Temperature` and `GPU0 Power` registry properties for diagnosis.
-- Temperature and power keys validated on a Polaris 10 (Ellesmere) card; sleep/wake not yet tested.
+- Temperature and power keys validated on a Polaris 10 (Ellesmere) card, along with sleep/wake, including sleeps of several hours.
 
 ## Earlier versions (SMCRadeonSensors-RadeonVII)
 

@@ -57,7 +57,7 @@ The product is `SMCRadeonSensors.kext`, bundle identifier `org.ChefKiss.SMCRadeo
 
 ## Status
 
-2.5.3b1 is a beta. Temperature and power readings are validated on a Polaris 10 card; sleep/wake has not been tested yet. See the [change log](Changelog.md).
+2.5.3b1 is a beta. Temperature and power readings and sleep/wake, including sleeps of several hours, are validated on one Polaris 10 card (RX 580, macOS 26.7.2). Polaris 11/12 cards are untested. See the [change log](Changelog.md).
 
 ## Credits
 
