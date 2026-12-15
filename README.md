@@ -14,6 +14,8 @@ Upstream [SMCRadeonSensors](https://github.com/ChefKissInc/SMCRadeonSensors) rea
 
 Apple's accelerator already measures these values and publishes them in its `PerformanceStatistics` registry property (`Temperature(C)`, `Total Power(W)`). This kext reads them from there, so it never accesses the GPU's MMIO BAR or SMU.
 
+This fix is meant for macOS Tahoe (26), where the wake hang was observed. On macOS Sequoia (15) and earlier the problem has not been observed, so upstream SMCRadeonSensors should be fine there and this kext is not needed.
+
 ## SMC keys
 
 | Key | Value | Source |
