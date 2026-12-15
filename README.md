@@ -23,7 +23,9 @@ Apple's accelerator already measures these values and publishes them in its `Per
 
 Additional Polaris cards use indexes `1`–`F` (`TG1D`, `PG1R`, …). `TGDD` refers to the first card.
 
-Until Apple's accelerator has published its statistics (early boot), the keys read 0.
+Values refresh once per second. Until Apple's accelerator has published its statistics (early boot), the keys read 0.
+
+To diagnose, `ioreg -w0 -c SMCRadeonSensors -r -d1` shows `RefreshCount`, `GPU0 Temperature`, `GPU0 Power` and `GPU0 Status` (4 = ok; 1 = no accelerator, 2 = no statistics, 3 = key missing, 5 = statistics not readable).
 
 ## Requirements
 
@@ -55,7 +57,7 @@ The product is `SMCRadeonSensors.kext`, bundle identifier `org.ChefKiss.SMCRadeo
 
 ## Status
 
-2.5.3b1 is a beta and has not been validated on Polaris hardware yet. See the [change log](Changelog.md).
+2.5.3b1 is a beta. Temperature and power readings are validated on a Polaris 10 card; sleep/wake has not been tested yet. See the [change log](Changelog.md).
 
 ## Credits
 

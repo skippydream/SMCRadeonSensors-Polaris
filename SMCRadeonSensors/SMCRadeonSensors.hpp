@@ -5,6 +5,8 @@
 #include "SMCRSCard.hpp"
 #include <Headers/kern_iokit.hpp>
 #include <IOKit/IOService.h>
+#include <IOKit/IOTimerEventSource.h>
+#include <IOKit/IOWorkLoop.h>
 #include <VirtualSMCSDK/AppleSmcBridge.hpp>
 #include <VirtualSMCSDK/kern_vsmcapi.hpp>
 
@@ -30,7 +32,13 @@ class EXPORT PRODUCT_NAME : public IOService
     };
 
     OSArray*    cards{nullptr};
-    IONotifier* vsmcNotifier{nullptr};
+    IONotifier*         vsmcNotifier{nullptr};
+    IOWorkLoop*         workLoop{nullptr};
+    IOTimerEventSource* refreshTimer{nullptr};
+
+    UInt32                  refreshCount{0};
+    static constexpr UInt32 RefreshIntervalMs = 1000;
+    void                    refreshCards();
 
 public:
     IOService* probe(IOService* provider, SInt32* score) APPLE_KEXT_OVERRIDE;

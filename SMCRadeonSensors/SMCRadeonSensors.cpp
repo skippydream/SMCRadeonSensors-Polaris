@@ -103,6 +103,21 @@ bool PRODUCT_NAME::start(IOService* provider)
 
     this->setProperty("VersionInfo", kextVersion);
 
+    this->workLoop     = IOWorkLoop::workLoop();
+    this->refreshTimer = IOTimerEventSource::timerEventSource(this, [](OSObject* owner, IOTimerEventSource*) {
+        static_cast<PRODUCT_NAME*>(owner)->refreshCards();
+    });
+    if (this->workLoop == nullptr || this->refreshTimer == nullptr
+        || this->workLoop->addEventSource(this->refreshTimer) != kIOReturnSuccess)
+    {
+        SYSLOG("SMCRS", "Failed to set up the refresh timer");
+        OSSafeReleaseNULL(this->refreshTimer);
+        OSSafeReleaseNULL(this->workLoop);
+        IOService::stop(provider);
+        return false;
+    }
+    this->refreshTimer->setTimeoutMS(0);
+
     this->vsmcNotifier = VirtualSMCAPI::registerHandler(vsmcNotificationHandler, this);
     if (this->vsmcNotifier == nullptr) {
         SYSLOG("init", "VirtualSMCAPI::registerHandler failed");
@@ -133,10 +148,32 @@ bool PRODUCT_NAME::vsmcNotificationHandler(void* target, void*, IOService* newSe
     return false;
 }
 
+void PRODUCT_NAME::refreshCards()
+{
+    this->setProperty("RefreshCount", ++this->refreshCount, 32);
+    for (UInt32 i = 0; i < this->getCardCount(); i++) {
+        auto* card = this->getCard(i);
+        if (card == nullptr) { continue; }
+        card->refresh();
+        if (i == 0) {
+            this->setProperty("GPU0 Status", card->getStatus(), 32);
+            this->setProperty("GPU0 Temperature", this->getTemperature(0), 32);
+            this->setProperty("GPU0 Power", static_cast<UInt32>(this->getPower(0)), 32);
+        }
+    }
+    this->refreshTimer->setTimeoutMS(RefreshIntervalMs);
+}
+
 void PRODUCT_NAME::stop(IOService*) { PANIC("SMCRS", "Called stop!!!"); }
 
 void PRODUCT_NAME::free()
 {
+    if (this->refreshTimer != nullptr) {
+        this->refreshTimer->cancelTimeout();
+        if (this->workLoop != nullptr) { this->workLoop->removeEventSource(this->refreshTimer); }
+    }
+    OSSafeReleaseNULL(this->refreshTimer);
+    OSSafeReleaseNULL(this->workLoop);
     OSSafeReleaseNULL(this->cards);
     IOService::free();
 }
@@ -151,7 +188,7 @@ SMCRSCard* PRODUCT_NAME::getCard(UInt32 index)
 
 UInt16 PRODUCT_NAME::getTemperature(UInt32 index)
 {
-    UInt16 temp = 0;    // 0 while Apple's accelerator has not published a value yet
+    UInt16 temp = 0;
     auto*  obj  = this->getCard(index);
     if (obj != nullptr) { obj->getTemperature(&temp); }
     return temp;

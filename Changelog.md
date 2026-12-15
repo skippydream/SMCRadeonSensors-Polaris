@@ -7,7 +7,10 @@
 - Split from SMCRadeonSensors-RadeonVII as SMCRadeonSensors-Polaris. The kext stays `SMCRadeonSensors.kext` with the same bundle identifier.
 - Polaris temperature and power now come from Apple's accelerator `PerformanceStatistics` (`Temperature(C)`, `Total Power(W)`) instead of `SMC_IND_INDEX_11`/SMU mailbox MMIO, which Apple's AMDRadeonX4000 uses concurrently. This targets the wake hang in `AMDPM4HWChannel::infiniteWaitOnPowerUp`.
 - Removed all Radeon VII/Vega20 telemetry (clocks, fan, SMU observer, active power, sleep/wake lifecycle, Lilu HWLibs routing) and support for non-Polaris GPUs.
-- Not yet hardware-validated on Polaris.
+- Values are refreshed once per second by a timer and cached; key reads only return the cache. VirtualSMC serves key reads from its MMIO trap handler, where walking the registry is not allowed (keys read 127 °C / 0 W before).
+- Apple's in-kernel `PerformanceStatistics` is not an `OSDictionary`; it is serialized and parsed back, as `ioreg` sees it.
+- Added `RefreshCount`, `GPU0 Status`, `GPU0 Temperature` and `GPU0 Power` registry properties for diagnosis.
+- Temperature and power keys validated on a Polaris 10 (Ellesmere) card; sleep/wake not yet tested.
 
 ## Earlier versions (SMCRadeonSensors-RadeonVII)
 
