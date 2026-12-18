@@ -1,5 +1,9 @@
 # Change log
 
+## 2.5.3 (18/12/2026, SMCRadeonSensors-Polaris)
+
+First stable release. Same code as 2.5.3b1, which has run without problems since its release, including daily sleep/wake cycles.
+
 ## 2.5.3b1 (15/12/2026, SMCRadeonSensors-Polaris)
 
 ### Polaris-only split

@@ -37,8 +37,8 @@ short_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' 
 build_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")"
 
 [[ "$identifier" == 'org.ChefKiss.SMCRadeonSensors' ]]
-[[ "$short_version" == '2.5.3b1' ]]
-[[ "$build_version" == '2.5.3b1' ]]
+[[ "$short_version" == '2.5.3' ]]
+[[ "$build_version" == '2.5.3' ]]
 
 printf '\nUnsigned x86_64 Release build succeeded: %s\n' "$kext"
 printf 'This build result is not a substitute for manual Polaris hardware validation.\n'

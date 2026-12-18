@@ -17,8 +17,8 @@ done
 
 project=SMCRadeonSensors.xcodeproj/project.pbxproj
 for setting in CURRENT_PROJECT_VERSION MARKETING_VERSION MODULE_VERSION; do
-    count="$(/usr/bin/grep -Ec "${setting} = 2\\.5\\.3b1;" "$project" || true)"
-    if [[ "$count" -eq 3 ]]; then pass "$setting is consistently 2.5.3b1"; else fail "$setting expected three 2.5.3b1 definitions, found $count"; fi
+    count="$(/usr/bin/grep -Ec "${setting} = 2\\.5\\.3;" "$project" || true)"
+    if [[ "$count" -eq 3 ]]; then pass "$setting is consistently 2.5.3"; else fail "$setting expected three 2.5.3 definitions, found $count"; fi
 done
 
 # The whole point of this kext: Polaris telemetry must never touch GPU registers (see README).
