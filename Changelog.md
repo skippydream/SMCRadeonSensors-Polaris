@@ -2,7 +2,9 @@
 
 ## 2.5.3 (18/12/2026, SMCRadeonSensors-Polaris)
 
-First stable release. Same code as 2.5.3b1, which has run without problems since its release, including daily sleep/wake cycles.
+First stable release. The temperature path is the same as 2.5.3b1, which has run without problems since its release, including daily sleep/wake cycles.
+
+- Removed the GPU power keys (`PG0R`, `PG0C`) and the `GPU0 Power` registry property. Apple's `Total Power(W)` does not follow real Polaris board power (about 120 W at idle, unchanged when the memory clock drops from 2100 to 300 MHz), so the value was wrong. Upstream reads real power from the SMU, which is the access this kext avoids, so power is no longer available. This is a regression from upstream.
 
 ## 2.5.3b1 (15/12/2026, SMCRadeonSensors-Polaris)
 

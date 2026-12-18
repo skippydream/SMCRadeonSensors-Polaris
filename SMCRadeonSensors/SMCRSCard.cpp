@@ -29,8 +29,9 @@ bool SMCRSCard::initialise(IOPCIDevice* device)
 
 // Apple's AMDRadeonX4000 drives the Polaris SMC_IND_INDEX_11/DATA_11 pair and SMU mailbox without a lock
 // we can share, so any MMIO from here can corrupt its SMU traffic (seen as a wake hang in
-// AMDPM4HWChannel::infiniteWaitOnPowerUp). Its accelerator already publishes these values in
-// PerformanceStatistics, so read them from the registry and never touch the GPU registers.
+// AMDPM4HWChannel::infiniteWaitOnPowerUp). Its accelerator already publishes the temperature in
+// PerformanceStatistics, so read it from the registry and never touch the GPU registers. Its
+// "Total Power(W)" is not exported: on Polaris it does not follow real board power (~122 W at idle).
 bool SMCRSCard::copyAppleStatistic(const char* key, UInt32* value)
 {
     auto* iter = IORegistryIterator::iterateOver(this->dev, gIOServicePlane, kIORegistryIterateRecursively);
@@ -74,17 +75,10 @@ void SMCRSCard::refresh()
 {
     UInt32 value = 0;
     if (this->copyAppleStatistic("Temperature(C)", &value)) { this->temperature = static_cast<UInt16>(value); }
-    if (this->copyAppleStatistic("Total Power(W)", &value)) { this->power = static_cast<float>(value); }
 }
 
 IOReturn SMCRSCard::getTemperature(UInt16* data)
 {
     *data = this->temperature;
-    return kIOReturnSuccess;
-}
-
-IOReturn SMCRSCard::getPower(float* data)
-{
-    *data = this->power;
     return kIOReturnSuccess;
 }

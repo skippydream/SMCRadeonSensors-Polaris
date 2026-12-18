@@ -9,8 +9,8 @@ The full Git history of both is preserved in this repository.
 
 ## Changes from upstream
 
-- `KeyImplementations.*` and `SMCRadeonSensors.*` are the upstream baseline, adapted to always export the power keys and to report 0 instead of 255 °C while no value is available.
-- `SMCRSCard.*` is rewritten: it accepts only Polaris PCI device IDs and reads `Temperature(C)` and `Total Power(W)` from the `PerformanceStatistics` of Apple's accelerator under the card, instead of the upstream MMIO, SMC indirect and SMU mailbox code.
+- `KeyImplementations.*` and `SMCRadeonSensors.*` are the upstream baseline, adapted to export only the temperature keys and to report 0 instead of 255 °C while no value is available.
+- `SMCRSCard.*` is rewritten: it accepts only Polaris PCI device IDs and reads `Temperature(C)` from the `PerformanceStatistics` of Apple's accelerator under the card, instead of the upstream MMIO, SMC indirect and SMU mailbox code.
 - `AMDCommon.hpp` (register definitions) and all Radeon VII/Vega20 sources from the intermediate derivative are removed.
 - The Xcode project is the upstream baseline without `AMDCommon.hpp`, versioned `2.5.3`.
 

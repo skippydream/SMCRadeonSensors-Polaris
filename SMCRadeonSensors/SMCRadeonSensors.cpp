@@ -75,11 +75,6 @@ IOService* PRODUCT_NAME::probe(IOService* provider, SInt32* score)
         VirtualSMCAPI::addKey(KeyTGxp(i), vsmcPlugin.data,
                               VirtualSMCAPI::valueWithSp(0, SmcKeyTypeSp78, new RGPUTempValue(this, i)));
 
-        VirtualSMCAPI::addKey(KeyPGxR(i), vsmcPlugin.data,
-                              VirtualSMCAPI::valueWithSp(0, SmcKeyTypeSp96, new RGPUPowerValue(this, i)));
-        VirtualSMCAPI::addKey(KeyPGxC(i), vsmcPlugin.data,
-                              VirtualSMCAPI::valueWithSp(0, SmcKeyTypeSp96, new RGPUPowerValue(this, i)));
-
         if (i == 0) {
             VirtualSMCAPI::addKey(KeyTGDD, vsmcPlugin.data,
                                   VirtualSMCAPI::valueWithSp(0, SmcKeyTypeSp78, new RGPUTempValue(this, i)));
@@ -158,7 +153,6 @@ void PRODUCT_NAME::refreshCards()
         if (i == 0) {
             this->setProperty("GPU0 Status", card->getStatus(), 32);
             this->setProperty("GPU0 Temperature", this->getTemperature(0), 32);
-            this->setProperty("GPU0 Power", static_cast<UInt32>(this->getPower(0)), 32);
         }
     }
     this->refreshTimer->setTimeoutMS(RefreshIntervalMs);
@@ -192,14 +186,6 @@ UInt16 PRODUCT_NAME::getTemperature(UInt32 index)
     auto*  obj  = this->getCard(index);
     if (obj != nullptr) { obj->getTemperature(&temp); }
     return temp;
-}
-
-float PRODUCT_NAME::getPower(UInt32 index)
-{
-    float power = 0.0;
-    auto* obj   = this->getCard(index);
-    if (obj != nullptr) { obj->getPower(&power); }
-    return power;
 }
 
 EXPORT extern "C" kern_return_t ADDPR(kern_start)(kmod_info_t*, void*)
